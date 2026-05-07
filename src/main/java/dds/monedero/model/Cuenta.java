@@ -33,7 +33,14 @@ public class Cuenta {
       throw new MaximaCantidadDepositosException("Ya excedio los " + 3 + " depositos diarios");
     }
 
-    new Movimiento(LocalDate.now(), cuanto, true).agregateA(this);
+    // 1. Creamos el nuevo movimiento. "new" instancia (crea) el objeto en memoria.
+    Movimiento movimiento = new Movimiento(LocalDate.now(), cuanto, true);
+
+    // 2. Agregamos el movimiento a nuestra lista interna ("this" se refiere a "esta cuenta")
+    this.movimientos.add(movimiento);
+
+    // 3. Sumamos la plata al saldo actual.
+    this.saldo = this.saldo + cuanto;
   }
 
   public void sacar(double cuanto) {
@@ -49,7 +56,14 @@ public class Cuenta {
       throw new MaximoExtraccionDiarioException(
           "No puede extraer mas de $ " + 1000 + " diarios, " + "límite: " + limite);
     }
-    new Movimiento(LocalDate.now(), cuanto, false).agregateA(this);
+    // 1. Creamos el nuevo movimiento. "new" instancia (crea) el objeto en memoria.
+    Movimiento movimiento = new Movimiento(LocalDate.now(), cuanto, true);
+
+    // 2. Agregamos el movimiento a nuestra lista interna ("this" se refiere a "esta cuenta")
+    this.movimientos.add(movimiento);
+
+    // 3. Restamos la plata al saldo actual.
+    this.saldo = this.saldo - cuanto;
   }
 
   public void agregarMovimiento(LocalDate fecha, double cuanto, boolean esDeposito) {
@@ -68,16 +82,8 @@ public class Cuenta {
     return movimientos;
   }
 
-  public void setMovimientos(List<Movimiento> movimientos) {
-    this.movimientos = movimientos;
-  }
-
   public double getSaldo() {
     return saldo;
-  }
-
-  public void setSaldo(double saldo) {
-    this.saldo = saldo;
   }
 
 }
